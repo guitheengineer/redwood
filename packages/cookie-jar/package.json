@@ -17,9 +17,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts && run build:types",
-    "build:pack": "yarn pack -o redwoodjs-cookie-jar.tgz",
-    "build:types": "tsc --build --verbose"
+    "build": "node init && tsx ./build.mts && run build:types",
+    "build:pack": "node init && yarn pack -o redwoodjs-cookie-jar.tgz",
+    "build:types": "node init && tsc --build --verbose"
   },
   "dependencies": {
     "cookie": "0.6.0",

@@ -12,12 +12,12 @@
     "!packages/create-redwood-rsc-app"
   ],
   "scripts": {
-    "build": "nx run-many -t build",
-    "build:clean": "node ./tasks/clean.mjs",
-    "build:clean:super": "git clean -fdx && yarn && yarn build",
-    "build:pack": "nx run-many -t build:pack",
-    "build:test-project": "node ./tasks/test-project/test-project",
-    "build:watch": "lerna run build:watch --parallel; tsc --build",
+    "build": "node init && nx run-many -t build",
+    "build:clean": "node init && node ./tasks/clean.mjs",
+    "build:clean:super": "node init && git clean -fdx && yarn && yarn build",
+    "build:pack": "node init && nx run-many -t build:pack",
+    "build:test-project": "node init && node ./tasks/test-project/test-project",
+    "build:watch": "node init && lerna run build:watch --parallel; tsc --build",
     "changesets": "tsx ./tasks/changesets/changesets.mts",
     "check": "cross-env yarn constraints && yarn dedupe --check",
     "check:package": "nx run-many -t check:package --output-style static",

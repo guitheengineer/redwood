@@ -20,9 +20,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts",
-    "build:pack": "yarn pack -o redwoodjs-record.tgz",
-    "build:watch": "nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
+    "build": "node init && tsx ./build.mts",
+    "build:pack": "node init && yarn pack -o redwoodjs-record.tgz",
+    "build:watch": "node init && nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
     "check:package": "yarn publint",
     "prepublishOnly": "NODE_ENV=production yarn build",
     "test": "vitest run",

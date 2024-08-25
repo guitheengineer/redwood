@@ -13,10 +13,10 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts && yarn build:types",
-    "build:pack": "yarn pack -o redwoodjs-mailer-handler-studio.tgz",
-    "build:types": "tsc --build --verbose",
-    "build:watch": "nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
+    "build": "node init && tsx ./build.mts && yarn build:types",
+    "build:pack": "node init && yarn pack -o redwoodjs-mailer-handler-studio.tgz",
+    "build:types": "node init && tsc --build --verbose",
+    "build:watch": "node init && nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
     "prepublishOnly": "NODE_ENV=production yarn build"
   },
   "dependencies": {

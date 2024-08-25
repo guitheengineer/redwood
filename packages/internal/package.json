@@ -61,11 +61,11 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts && yarn build:types",
-    "build:clean-dist": "rimraf 'dist/**/*/__tests__' --glob",
-    "build:pack": "yarn pack -o redwoodjs-internal.tgz",
-    "build:types": "tsc --build --verbose ./tsconfig.json",
-    "build:watch": "nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
+    "build": "node init && tsx ./build.mts && yarn build:types",
+    "build:clean-dist": "node init && rimraf 'dist/**/*/__tests__' --glob",
+    "build:pack": "node init && yarn pack -o redwoodjs-internal.tgz",
+    "build:types": "node init && tsc --build --verbose ./tsconfig.json",
+    "build:watch": "node init && nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
     "check:attw": "yarn attw -P",
     "check:package": "concurrently npm:check:attw yarn:publint",
     "fix:permissions": "chmod +x dist/generate/generate.js dist/generate/watch.js",

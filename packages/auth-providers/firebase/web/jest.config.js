@@ -6,4 +6,4 @@ module.exports = {
   testPathIgnorePatterns: ['fixtures', 'dist'],
   resolver: path.resolve(__dirname, './resolver.js'),
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
-}
+};

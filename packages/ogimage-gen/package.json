@@ -30,9 +30,9 @@
     "cjsWrappers"
   ],
   "scripts": {
-    "build": "tsx ./build.mts && yarn build:types",
-    "build:pack": "yarn pack -o redwoodjs-ogimage-gen.tgz",
-    "build:types": "tsc --build --verbose",
+    "build": "node init && tsx ./build.mts && yarn build:types",
+    "build:pack": "node init && yarn pack -o redwoodjs-ogimage-gen.tgz",
+    "build:types": "node init && tsc --build --verbose",
     "prepublishOnly": "NODE_ENV=production yarn build",
     "test": "vitest run",
     "test:watch": "vitest watch"

@@ -13,11 +13,11 @@
     "dist"
   ],
   "scripts": {
-    "build": "yarn build:js && yarn build:types",
-    "build:js": "babel src -d dist --extensions \".js,.jsx,.ts,.tsx\" --copy-files --no-copy-ignored",
-    "build:pack": "yarn pack -o redwoodjs-auth-firebase-web.tgz",
-    "build:types": "tsc --build --verbose",
-    "build:watch": "nodemon --watch src --ext \"js,jsx,ts,tsx,template\" --ignore dist --exec \"yarn build\"",
+    "build": "node init && yarn build:js && yarn build:types",
+    "build:js": "node init && babel src -d dist --extensions \".js,.jsx,.ts,.tsx\" --copy-files --no-copy-ignored",
+    "build:pack": "node init && yarn pack -o redwoodjs-auth-firebase-web.tgz",
+    "build:types": "node init && tsc --build --verbose",
+    "build:watch": "node init && nodemon --watch src --ext \"js,jsx,ts,tsx,template\" --ignore dist --exec \"yarn build\"",
     "prepublishOnly": "NODE_ENV=production yarn build",
     "test": "jest src",
     "test:watch": "yarn test --watch"

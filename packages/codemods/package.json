@@ -14,9 +14,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts",
-    "build:pack": "yarn pack -o redwoodjs-codemods.tgz",
-    "build:watch": "nodemon --watch src --ignore dist --exec \"yarn build\"",
+    "build": "node init && tsx ./build.mts",
+    "build:pack": "node init && yarn pack -o redwoodjs-codemods.tgz",
+    "build:watch": "node init && nodemon --watch src --ignore dist --exec \"yarn build\"",
     "check:package": "yarn publint",
     "generate:codemod": "yarn node ./tasks/generateCodemod/generateCodemod.mjs",
     "prepublishOnly": "yarn build",

@@ -12,4 +12,4 @@ const viteConfig = {
   plugins: [redwood()],
 }
 
-export default defineConfig(viteConfig)
+export default defineConfig(viteConfig);

@@ -17,10 +17,10 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts",
-    "build:pack": "yarn pack -o redwoodjs-cli.tgz",
-    "build:watch": "nodemon --watch src --ext \"js,jsx,ts,tsx,template\" --ignore dist --exec \"yarn build && yarn fix:permissions\"",
-    "dev": "RWJS_CWD=../../__fixtures__/example-todo-main node dist/index.js",
+    "build": "node init && tsx ./build.mts",
+    "build:pack": "node init && yarn pack -o redwoodjs-cli.tgz",
+    "build:watch": "node init && nodemon --watch src --ext \"js,jsx,ts,tsx,template\" --ignore dist --exec \"yarn build && yarn fix:permissions\"",
+    "dev": "node init && RWJS_CWD=../../__fixtures__/example-todo-main node dist/index.js",
     "fix:permissions": "chmod +x dist/index.js dist/rwfw.js",
     "prepublishOnly": "yarn build",
     "test": "vitest run",

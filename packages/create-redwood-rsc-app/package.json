@@ -17,11 +17,11 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsx build.ts",
+    "build": "node init && tsx build.ts",
     "check": "concurrently yarn:knip yarn:publint",
     "check:knip": "knip",
     "check:package": "publint",
-    "dev": "tsx src/index.ts",
+    "dev": "node init && tsx src/index.ts",
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {

@@ -6,4 +6,4 @@ module.exports = {
     require('tailwindcss')(path.resolve(__dirname, 'tailwind.config.js')),
     require('autoprefixer'),
   ],
-}
+};
