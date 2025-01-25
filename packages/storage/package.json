@@ -41,10 +41,10 @@
     "!dist/**/*.test.d.*"
   ],
   "scripts": {
-    "build": "yarn setup:test && tsx ./build.mts",
-    "build:pack": "yarn pack -o redwoodjs-storage.tgz",
-    "build:types": "tsc --build --verbose ./tsconfig.build.json",
-    "build:types-cjs": "tsc --build --verbose tsconfig.types-cjs.json",
+    "build": "node init && yarn setup:test && tsx ./build.mts",
+    "build:pack": "node init && yarn pack -o redwoodjs-storage.tgz",
+    "build:types": "node init && tsc --build --verbose ./tsconfig.build.json",
+    "build:types-cjs": "node init && tsc --build --verbose tsconfig.types-cjs.json",
     "check:attw": "tsx attw.ts",
     "check:package": "concurrently npm:check:attw yarn publint",
     "setup:test": "npx prisma db push --accept-data-loss --schema ./src/__tests__/unit-test-schema.prisma",

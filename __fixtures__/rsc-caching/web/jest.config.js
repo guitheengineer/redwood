@@ -5,4 +5,4 @@ const config = {
   preset: '@redwoodjs/testing/config/jest/web',
 }
 
-module.exports = config
+module.exports = config;

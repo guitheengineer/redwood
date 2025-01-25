@@ -14,9 +14,9 @@
     "templates"
   ],
   "scripts": {
-    "build": "tsx ./scripts/build.ts",
-    "build:pack": "node ./scripts/buildPack.js",
-    "build:watch": "nodemon --watch src --ignore dist,template --exec \"yarn build\"",
+    "build": "node init && tsx ./scripts/build.ts",
+    "build:pack": "node init && node ./scripts/buildPack.js",
+    "build:watch": "node init && nodemon --watch src --ignore dist,template --exec \"yarn build\"",
     "prepublishOnly": "NODE_ENV=production yarn build",
     "set-up-test-project": "node ./scripts/setUpTestProject.js",
     "test": "vitest run templates",

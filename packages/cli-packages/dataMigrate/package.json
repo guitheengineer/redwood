@@ -16,9 +16,9 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts && yarn build:types",
-    "build:pack": "yarn pack -o redwoodjs-cli-data-migrate.tgz",
-    "build:types": "tsc --build --verbose",
+    "build": "node init && tsx ./build.mts && yarn build:types",
+    "build:pack": "node init && yarn pack -o redwoodjs-cli-data-migrate.tgz",
+    "build:types": "node init && tsc --build --verbose",
     "prepublishOnly": "NODE_ENV=production yarn build",
     "test": "yarn test:unit && yarn test:dist",
     "test:dist": "yarn jest ./dist.test.ts",

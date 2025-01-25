@@ -32,8 +32,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts",
-    "build:pack": "yarn pack -o redwoodjs-core.tgz",
+    "build": "node init && tsx ./build.mts",
+    "build:pack": "node init && yarn pack -o redwoodjs-core.tgz",
     "check:package": "yarn publint",
     "prepublishOnly": "NODE_ENV=production yarn build"
   },

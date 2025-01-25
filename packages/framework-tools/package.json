@@ -27,8 +27,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.ts && run build:types",
-    "build:types": "tsc --build --verbose"
+    "build": "node init && tsx ./build.ts && run build:types",
+    "build:types": "node init && tsc --build --verbose"
   },
   "dependencies": {
     "@arethetypeswrong/cli": "0.16.4",

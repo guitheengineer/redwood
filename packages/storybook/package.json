@@ -43,9 +43,9 @@
     "!src/**/*"
   ],
   "scripts": {
-    "build": "tsx build.ts && yarn build:types",
-    "build:pack": "yarn pack -o storybook-framework-redwoodjs-vite.tgz",
-    "build:types": "tsc --build --verbose"
+    "build": "node init && tsx build.ts && yarn build:types",
+    "build:pack": "node init && yarn pack -o storybook-framework-redwoodjs-vite.tgz",
+    "build:types": "node init && tsc --build --verbose"
   },
   "dependencies": {
     "@joshwooding/vite-plugin-react-docgen-typescript": "0.4.2",

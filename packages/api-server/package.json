@@ -19,10 +19,10 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsx ./build.mts && yarn build:types",
-    "build:pack": "yarn pack -o redwoodjs-api-server.tgz",
-    "build:types": "tsc --build --verbose tsconfig.build.json",
-    "build:watch": "nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build && yarn fix:permissions\"",
+    "build": "node init && tsx ./build.mts && yarn build:types",
+    "build:pack": "node init && yarn pack -o redwoodjs-api-server.tgz",
+    "build:types": "node init && tsc --build --verbose tsconfig.build.json",
+    "build:watch": "node init && nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build && yarn fix:permissions\"",
     "fix:permissions": "chmod +x dist/index.js; chmod +x dist/watch.js",
     "prepublishOnly": "NODE_ENV=production yarn build",
     "test": "vitest run",

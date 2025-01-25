@@ -129,10 +129,10 @@
     "src/entry"
   ],
   "scripts": {
-    "build": "tsx ./build.ts && yarn build:types",
-    "build:pack": "yarn pack -o redwoodjs-web.tgz",
-    "build:types": "tsc --build --verbose ./tsconfig.build.json ./tsconfig.cjs.json",
-    "build:watch": "nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
+    "build": "node init && tsx ./build.ts && yarn build:types",
+    "build:pack": "node init && yarn pack -o redwoodjs-web.tgz",
+    "build:types": "node init && tsc --build --verbose ./tsconfig.build.json ./tsconfig.cjs.json",
+    "build:watch": "node init && nodemon --watch src --ext \"js,jsx,ts,tsx\" --ignore dist --exec \"yarn build\"",
     "check:attw": "tsx ./attw.ts",
     "check:package": "concurrently npm:check:attw yarn:publint",
     "prepublishOnly": "NODE_ENV=production yarn build",

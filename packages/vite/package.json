@@ -47,9 +47,9 @@
     "inject"
   ],
   "scripts": {
-    "build": "tsx build.ts && yarn build:types",
-    "build:pack": "yarn pack -o redwoodjs-vite.tgz",
-    "build:types": "tsc --build --verbose ./tsconfig.build.json",
+    "build": "node init && tsx build.ts && yarn build:types",
+    "build:pack": "node init && yarn pack -o redwoodjs-vite.tgz",
+    "build:types": "node init && tsc --build --verbose ./tsconfig.build.json",
     "check:attw": "tsx ./attw.ts",
     "check:package": "concurrently npm:check:attw yarn:publint",
     "test": "vitest run",
